@@ -9,7 +9,7 @@ use std::{
 
 use serde::{Deserialize, Serialize};
 
-use crate::instance::models::{WindowMode, memory_kib, normalize_memory_value};
+use crate::instance::models::{LaunchCommand, WindowMode, memory_kib, normalize_memory_value};
 
 pub const DEFAULT_RESOLUTION: (u32, u32) = (854, 480);
 
@@ -289,6 +289,10 @@ pub struct Defaults {
     #[serde(default = "default_resolution")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution: Option<(u32, u32)>,
+    #[serde(default, skip_serializing_if = "LaunchCommand::is_default")]
+    pub pre_launch_command: LaunchCommand,
+    #[serde(default, skip_serializing_if = "LaunchCommand::is_default")]
+    pub post_exit_command: LaunchCommand,
 }
 
 fn default_memory_min() -> String {
@@ -311,6 +315,8 @@ impl Default for Defaults {
             environment: BTreeMap::new(),
             window_mode: WindowMode::default(),
             resolution: default_resolution(),
+            pre_launch_command: LaunchCommand::default(),
+            post_exit_command: LaunchCommand::default(),
         }
     }
 }

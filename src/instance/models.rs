@@ -60,7 +60,7 @@ pub struct LaunchCommand {
 }
 
 impl LaunchCommand {
-    fn is_default(&self) -> bool {
+    pub(crate) fn is_default(&self) -> bool {
         !self.enabled && self.command.is_empty()
     }
 }

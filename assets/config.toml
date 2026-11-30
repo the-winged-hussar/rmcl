@@ -20,6 +20,9 @@ environment = {}
 # inherited by instances that use launcher window defaults
 window_mode = "windowed"
 resolution = [854, 480]
+# copied into new instances; INST_NAME, INST_DIR and INST_MC_DIR are set
+# pre_launch_command = { enabled = true, command = "echo $INST_NAME" }
+# post_exit_command = { enabled = true, command = "echo $INST_NAME" }
 
 [ui]
 # image protocol: auto, halfblocks, quadrants, kitty, or iterm2
