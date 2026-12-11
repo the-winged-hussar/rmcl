@@ -4,3 +4,7 @@
 result
 result-*
 .direnv
+
+# makepkg
+/.makepkg
+*.pkg.tar.*
